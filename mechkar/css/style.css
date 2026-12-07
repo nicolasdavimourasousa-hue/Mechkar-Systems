@@ -1,5 +1,7 @@
 /* =========================================================
-   MechKar Systems — estilos
+   Hex Codex — estilos (Manual de Identidade Visual)
+   Paleta: Laranja Claro #FAB36B, Laranja Hex #F0731F, Laranja Profundo #B84E0C, Branco #FFFFFF.
+   Fontes: Space Grotesk (títulos) e Inter (texto).
    Temas: claro / escuro (data-theme). Acessibilidade: alto contraste, fonte legível,
    espaçamento, links destacados, movimento reduzido e cursor grande (atributos data-* no <html>).
    ========================================================= */
@@ -7,44 +9,49 @@
 /* ---------- variáveis ---------- */
 :root {
   --escala-fonte: 1;
-  --fonte-titulo: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+  --fonte-titulo: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
   --fonte-texto: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
-  --bg: #f4f6fa;
-  --bg-alt: #e8edf5;
+  --laranja-claro: #FAB36B;
+  --laranja-hex: #F0731F;
+  --laranja-profundo: #B84E0C;
+
+  --bg: #FBF6F0;
+  --bg-alt: #F5EBDF;
   --surf: #ffffff;
-  --texto: #0b1b3a;
-  --muted: #475773;
-  --linha: #d3dbe8;
-  --acento: #1d4ed8;
-  --acento-hover: #1e40af;
+  --texto: #1B1613;
+  --muted: #5C4F46;
+  --linha: #EADBCB;
+  /* Laranja Profundo nos textos e botões: é o tom da paleta que tem contraste AA sobre o fundo claro */
+  --acento: #B84E0C;
+  --acento-hover: #953E08;
   --on-acento: #ffffff;
-  --acento-suave: #e3ebff;
-  --aco: #5b6b7d;
-  --foco: #1d4ed8;
+  --acento-suave: #FDE8D4;
+  --aco: #D9A57A;
+  --foco: #B84E0C;
   --ods: #f36d25;
-  --sombra: 0 10px 30px rgba(11, 27, 58, .09);
-  --sombra-forte: 0 18px 48px rgba(11, 27, 58, .16);
+  --sombra: 0 10px 30px rgba(27, 22, 19, .07);
+  --sombra-forte: 0 18px 48px rgba(27, 22, 19, .14);
   --filtro-logo: none;
   --raio: 16px;
 }
 
 [data-theme="escuro"] {
-  --bg: #0a1220;
-  --bg-alt: #0e1a2e;
-  --surf: #12203a;
-  --texto: #e9eff9;
-  --muted: #a8b7cf;
-  --linha: #263859;
-  --acento: #6ea0ff;
-  --acento-hover: #93b8ff;
-  --on-acento: #04122e;
-  --acento-suave: #172a4d;
-  --aco: #9fb0c6;
-  --foco: #ffd45e;
+  --bg: #1B1613;
+  --bg-alt: #221C18;
+  --surf: #2A221D;
+  --texto: #FBF6F0;
+  --muted: #CDBCAD;
+  --linha: #43362D;
+  --acento: #FAB36B;
+  --acento-hover: #FCC892;
+  --on-acento: #1B1613;
+  --acento-suave: #3B2B1F;
+  --aco: #8C6A50;
+  --foco: #FAB36B;
   --sombra: 0 10px 30px rgba(0, 0, 0, .35);
   --sombra-forte: 0 18px 48px rgba(0, 0, 0, .5);
-  --filtro-logo: brightness(1.75) saturate(.8);
+  --filtro-logo: none;
   color-scheme: dark;
 }
 
@@ -52,14 +59,14 @@
 [data-contraste="alto"][data-theme="claro"] {
   --bg: #ffffff; --bg-alt: #ffffff; --surf: #ffffff;
   --texto: #000000; --muted: #000000; --linha: #000000;
-  --acento: #0030a8; --acento-hover: #001f70; --on-acento: #ffffff; --acento-suave: #ffffff;
-  --foco: #b30000; --filtro-logo: brightness(0);
+  --acento: #7A3000; --acento-hover: #4D1E00; --on-acento: #ffffff; --acento-suave: #ffffff;
+  --foco: #b30000; --filtro-logo: none;
 }
 [data-contraste="alto"][data-theme="escuro"] {
   --bg: #000000; --bg-alt: #000000; --surf: #000000;
   --texto: #ffffff; --muted: #ffffff; --linha: #ffffff;
-  --acento: #ffe14d; --acento-hover: #fff08a; --on-acento: #000000; --acento-suave: #000000;
-  --foco: #ffe14d; --filtro-logo: brightness(0) invert(1);
+  --acento: #FFBE7A; --acento-hover: #FFD7AD; --on-acento: #000000; --acento-suave: #000000;
+  --foco: #ffe14d; --filtro-logo: none;
 }
 
 /* ---------- base ---------- */
@@ -81,10 +88,10 @@ body {
   overflow-x: hidden;
 }
 img, svg { max-width: 100%; display: block; }
-h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 .6em; }
-h1 { font-size: clamp(2.15rem, 5.2vw, 3.7rem); font-weight: 800; }
-h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 800; }
-h3 { font-size: 1.2rem; font-weight: 700; }
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 .6em; }
+h1 { font-size: clamp(2.15rem, 5.2vw, 4rem); font-weight: 700; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 600; }
 p { margin: 0 0 1.1em; }
 ul { margin: 0; padding: 0; list-style: none; }
 a { color: var(--acento); text-underline-offset: .2em; }
@@ -110,7 +117,8 @@ main:focus { outline: none; }
 }
 .topo-linha { display: flex; align-items: center; gap: 1.2rem; min-height: 4.4rem; }
 .marca { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--texto); }
-.marca-simbolo { height: 2.5rem; width: auto; filter: var(--filtro-logo); }
+/* topo: exceção digital ao tamanho mínimo do manual (44 px), só o símbolo, sem o nome ao lado */
+.marca-simbolo { height: 2.75rem; width: auto; filter: var(--filtro-logo); }
 .marca-nome { font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.55rem; letter-spacing: -.02em; color: var(--texto); }
 .menu { margin-left: auto; }
 .menu ul { display: flex; gap: .3rem; }
@@ -118,6 +126,7 @@ main:focus { outline: none; }
   display: block; padding: .55rem .9rem; border-radius: 999px; text-decoration: none; color: var(--texto);
   font-weight: 600; font-size: .95rem; transition: background .2s, color .2s;
 }
+.menu a { font-family: var(--fonte-titulo); font-weight: 600; }
 .menu a:hover { background: var(--acento-suave); color: var(--acento); }
 .menu a[aria-current="true"] { background: var(--acento-suave); color: var(--acento); }
 .acoes { display: flex; gap: .45rem; margin-left: .4rem; }
@@ -172,14 +181,16 @@ main:focus { outline: none; }
 }
 
 .hero-arte { position: relative; aspect-ratio: 1; max-width: 460px; margin-inline: auto; width: 100%; display: grid; place-items: center; color: var(--aco); }
-.engrenagem { position: absolute; opacity: .5; }
-.eng-a { width: 78%; top: -4%; left: -6%; animation: gira 40s linear infinite; }
-.eng-b { width: 52%; right: -4%; bottom: -2%; animation: gira 27s linear infinite reverse; }
+.hexa { position: absolute; opacity: .55; color: var(--aco); }
+.hexa-a { width: 92%; top: -2%; left: -4%; animation: gira 60s linear infinite; }
+.hexa-b { width: 46%; right: -6%; bottom: -4%; animation: gira 38s linear infinite reverse; color: var(--laranja-hex); opacity: .35; }
+.hexa-c { width: 22%; left: 2%; bottom: 6%; animation: gira 24s linear infinite; color: var(--laranja-claro); opacity: .6; }
 .hero-medalhao {
-  position: relative; width: 62%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+  position: relative; width: max(62%, 15rem); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
   background: var(--surf); border: 1px solid var(--linha); box-shadow: var(--sombra-forte);
 }
-.hero-medalhao img { width: 58%; height: auto; filter: var(--filtro-logo); }
+/* símbolo grande: no mínimo 160 px, com a área de proteção de 1/4 da largura em volta */
+.hero-medalhao img { width: max(10rem, 50%); height: auto; filter: var(--filtro-logo); }
 @keyframes gira { to { transform: rotate(360deg); } }
 
 /* ---------- seções ---------- */
@@ -218,7 +229,7 @@ main:focus { outline: none; }
 .mvv-bloco h3 { display: flex; align-items: center; gap: .7rem; font-size: 1.35rem; }
 .mvv-num {
   display: inline-grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%;
-  background: var(--acento); color: var(--on-acento); font-size: .85rem; font-weight: 800;
+  background: var(--acento); color: var(--on-acento); font-family: var(--fonte-titulo); font-size: .85rem; font-weight: 700;
 }
 .mvv-bloco p:last-child { margin-bottom: 0; }
 .lista-valores li { position: relative; padding: .45rem 0 .45rem 1.7rem; border-top: 1px solid var(--linha); }
@@ -294,14 +305,37 @@ main:focus { outline: none; }
 .form-status { margin: 1rem 0 0; font-weight: 600; color: var(--acento); }
 .form-status:empty { display: none; }
 
-/* ---------- rodapé ---------- */
-.rodape { padding: 2.6rem 0; background: var(--bg-alt); border-top: 1px solid var(--linha); }
-.rodape-linha { display: grid; gap: .6rem; justify-items: start; }
-.rodape-linha p { margin: 0; color: var(--muted); }
-.rodape-nota { font-size: .9rem; }
-.rodape-topo { font-weight: 700; }
-.marca-rodape .marca-simbolo { height: 2.1rem; }
-.marca-rodape .marca-nome { font-size: 1.3rem; }
+/* ---------- rodapé ----------
+   Fundo grafite em qualquer tema: o manual mostra o símbolo colorido sobre fundo escuro como uso correto.
+   Símbolo menor no rodapé (72 px), a pedido, como exceção digital ao mínimo de 160 px do manual. */
+.rodape { --r-texto: #FBF6F0; --r-muted: #CDBCAD; --r-linha: #43362D; --r-acento: #FAB36B;
+  padding: 3.5rem 0 1.6rem; background: #1B1613; color: var(--r-texto); }
+[data-theme="escuro"] .rodape { background: #120E0C; border-top: 1px solid var(--r-linha); }
+.rodape-linha { display: grid; grid-template-columns: 2.2fr 1fr 1fr; gap: 2.5rem; align-items: start; }
+.rodape-marca { display: flex; align-items: center; gap: 1.2rem; }
+.rodape-simbolo { width: 4.5rem; height: auto; flex: none; filter: var(--filtro-logo); }
+.rodape-marca-texto { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.6rem; letter-spacing: -.02em; margin: 0 0 .3rem; }
+.rodape-lema { margin: 0; color: var(--r-muted); }
+.rodape-col h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; color: var(--r-acento); margin: .4rem 0 .9rem; }
+.rodape-col h2 ~ h2 { margin-top: 1.6rem; }
+.rodape-col li { margin-bottom: .45rem; }
+.rodape a { color: var(--r-texto); text-decoration: none; }
+.rodape a:hover { color: var(--r-acento); text-decoration: underline; }
+.rodape :focus-visible { outline-color: var(--r-acento); }
+.rodape-base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem 2rem;
+  margin-top: 2.8rem; padding-top: 1.4rem; border-top: 1px solid var(--r-linha); }
+.rodape-nota { margin: 0; font-size: .9rem; color: var(--r-muted); }
+.rodape-topo { font-weight: 600; font-size: .95rem; }
+[data-contraste="alto"] .rodape { background: #000; --r-texto: #fff; --r-muted: #fff; --r-linha: #fff; --r-acento: #FFBE7A; }
+[data-links="destacados"] .rodape a { text-decoration: underline; }
+@media (max-width: 860px) {
+  .rodape-linha { grid-template-columns: 1fr 1fr; }
+  .rodape-marca { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .rodape-linha { gap: 2rem 1.5rem; }
+  .rodape-base { flex-direction: column; text-align: center; }
+}
 
 /* ---------- painel de acessibilidade ---------- */
 .painel {
@@ -411,7 +445,7 @@ main:focus { outline: none; }
 /* alto contraste: bordas mais firmes */
 [data-contraste="alto"] .cartao, [data-contraste="alto"] .mvv-bloco, [data-contraste="alto"] .pessoa, [data-contraste="alto"] .form, [data-contraste="alto"] .ods,
 [data-contraste="alto"] .citacao, [data-contraste="alto"] .painel, [data-contraste="alto"] .icone-btn, [data-contraste="alto"] .hero-medalhao { border-width: 2px; box-shadow: none; }
-[data-contraste="alto"] .hero-grade, [data-contraste="alto"] .engrenagem { display: none; }
+[data-contraste="alto"] .hero-grade, [data-contraste="alto"] .hexa { display: none; }
 [data-contraste="alto"] .funcoes li { border: 1px solid var(--linha); background: transparent; color: var(--texto); }
 [data-contraste="alto"] .btn-primario { box-shadow: none; border-color: var(--texto); }
 /* modo de cores forçadas do Windows */
@@ -427,3 +461,26 @@ main:focus { outline: none; }
   .topo, .painel, .acoes, [vw] { display: none !important; }
   .js .revelar { opacity: 1; transform: none; }
 }
+
+/* Formulário: campo invisível contra robôs */
+.isca-robo{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+
+/* ---------- produto em destaque (MechKar) ---------- */
+.produto {
+  display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; margin-top: 2.4rem; padding: 2rem;
+  border-radius: var(--raio); background: var(--surf); border: 1px solid var(--linha); border-left: 6px solid var(--laranja-hex); box-shadow: var(--sombra);
+}
+.produto-logo { width: 7.5rem; aspect-ratio: 1; display: grid; place-items: center; border-radius: 22px; background: var(--bg-alt); border: 1px solid var(--linha); }
+.produto-logo img { width: 62%; height: auto; }
+[data-theme="escuro"] .produto-logo { background: #E9EEF7; }
+.produto h3 { font-size: 1.5rem; margin-bottom: .4em; }
+.produto p { color: var(--muted); }
+.produto .etiqueta { margin-bottom: .5rem; }
+.produto .botoes { margin: 1.2rem 0 0; }
+[data-contraste="alto"] .produto { border-width: 2px; box-shadow: none; }
+@media (max-width: 860px) {
+  .produto { grid-template-columns: 1fr; gap: 1.2rem; padding: 1.4rem; }
+  .produto-logo { width: 5.5rem; }
+}
+.lista-valores li { font-size: .95rem; line-height: 1.55; }
+.lista-valores strong { font-family: var(--fonte-titulo); font-weight: 600; color: var(--texto); }

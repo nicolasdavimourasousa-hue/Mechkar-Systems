@@ -1,4 +1,4 @@
-# Site da MechKar Systems
+# Site da Hex Codex
 
 Site estático em HTML, CSS e JavaScript puros (sem instalar nada).
 
@@ -34,4 +34,4 @@ Para ligar de verdade, edite o final do `submit` em `js/main.js` (há um coment�
 
 ## Observações
 - As fontes (Montserrat, Inter e Atkinson Hyperlegible) vêm do Google Fonts; sem internet o site usa fontes do sistema.
-- Os textos de Sobre, Missão, Visão e Valores são os que a MechKar forneceu.
+- Os textos foram adaptados para a Hex Codex (o MechKar aparece como produto da empresa) e ainda precisam da revisão da equipe.

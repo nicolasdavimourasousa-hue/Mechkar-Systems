@@ -1,10 +1,10 @@
-/* MechKar Systems — comportamento geral do site (tema claro/escuro, menu, animações, formulário).
-   Expõe window.MechKar para o painel de acessibilidade usar. */
+/* Hex Codex — comportamento geral do site (tema claro/escuro, menu, animações, formulário).
+   Expõe window.HexCodex para o painel de acessibilidade usar. */
 (function () {
   'use strict';
 
   const html = document.documentElement;
-  const CHAVE_TEMA = 'mechkar-tema';
+  const CHAVE_TEMA = 'hexcodex-tema';
   const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* sem armazenamento: tudo bem */ } };
   const ler = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 
@@ -139,56 +139,91 @@
       c.addEventListener('blur', () => validar(c));
       c.addEventListener('input', () => { if (c.getAttribute('aria-invalid') === 'true') validar(c); });
     });
-     emailjs.init({
-      publicKey: 'aMeXllKfMG8E-_YNP'
+
+    /* Envio pelo EmailJS (emailjs.com), na mesma base do catálogo MechKar, mas com uma conta própria do site.
+       Os códigos abaixo são públicos (podem ficar no site). NUNCA coloque aqui a "Private Key" do EmailJS.
+       Enquanto algum dos três primeiros estiver vazio, o formulário avisa que o envio ainda não está ativo.
+       Variáveis que os templates devem usar: {{nome}}, {{email}}, {{assunto}}, {{mensagem}}, {{pagina}}, {{data}}
+       (no Subject, use três chaves, ex.: {{{assunto}}}, para "/" e acentos não virarem códigos). */
+    const EMAILJS = {
+      servico: 'service_ku5ob8j',   // Service ID   (ex.: service_abc123)
+      template: 'template_sguhgzj',  // Template ID da mensagem para a equipe (To Email = e-mail da empresa, Reply To = {{email}})
+      chave: '_bKwgWe6JJ_HSeNBs',     // Public Key   (Account → General → Public Key)
+      resposta: 'template_92er2zj'   // Template ID da resposta automática ao visitante (To Email = {{email}}). Vazio = não envia.
+    };
+    const emailjsPronto = () => !!(EMAILJS.servico && EMAILJS.template && EMAILJS.chave);
+    const enviarEmailjs = (template, params) => fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ service_id: EMAILJS.servico, template_id: template, user_id: EMAILJS.chave, template_params: params })
     });
+    const INTERVALO = 60 * 1000; // 1 mensagem por minuto por navegador, contra envios repetidos
+
+    // campo invisível contra robôs: pessoas não veem nem alcançam pelo teclado
+    const iscaRobo = document.createElement('input');
+    iscaRobo.name = 'site'; iscaRobo.tabIndex = -1; iscaRobo.autocomplete = 'off';
+    iscaRobo.setAttribute('aria-hidden', 'true'); iscaRobo.className = 'isca-robo';
+    form.prepend(iscaRobo);
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-
       status.textContent = '';
 
       const invalidos = campos.filter((c) => !validar(c));
-
       if (invalidos.length) {
         invalidos[0].focus();
         anunciar(`Há ${invalidos.length} campos para corrigir.`);
         return;
       }
+      const valor = (n) => form.elements.namedItem(n).value.trim();
+      if (valor('mensagem').length > 3000) {
+        status.textContent = 'A mensagem está muito longa (máximo de 3000 caracteres).';
+        anunciar(status.textContent);
+        return;
+      }
+      if (iscaRobo.value) { form.reset(); return; } // robô: ignora em silêncio
+      if (!emailjsPronto()) {
+        status.textContent = 'O envio de mensagens ainda está sendo configurado. Tente novamente em breve.';
+        anunciar(status.textContent);
+        return;
+      }
+      const ultimo = Number(ler('site-contato-ultimo')) || 0;
+      const falta = Math.ceil((ultimo + INTERVALO - Date.now()) / 1000);
+      if (falta > 0) {
+        status.textContent = `Você acabou de enviar uma mensagem. Aguarde ${falta}s para enviar outra.`;
+        anunciar(status.textContent);
+        return;
+      }
 
       const botao = form.querySelector('button[type="submit"]');
-
       botao.disabled = true;
       botao.textContent = 'Enviando...';
       status.textContent = 'Enviando sua mensagem...';
 
       const parametros = {
-        nome: form.elements.namedItem('nome').value.trim(),
-        email: form.elements.namedItem('email').value.trim(),
-        assunto: form.elements.namedItem('assunto').value,
-        mensagem: form.elements.namedItem('mensagem').value.trim()
+        nome: valor('nome'), email: valor('email'), assunto: form.elements.namedItem('assunto').value,
+        mensagem: valor('mensagem'), pagina: location.href,
+        data: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
       };
 
       try {
-        await emailjs.send(
-          'service_9qfcsto',
-          'template_0jz7pb2',
-          parametros
-        );
-
-        status.textContent = 'Mensagem enviada com sucesso! Obrigado pelo contato.';
+        const r = await enviarEmailjs(EMAILJS.template, parametros);
+        if (!r.ok) throw new Error((await r.text().catch(() => '')) || `HTTP ${r.status}`);
+        // resposta automática ao visitante: se falhar, não atrapalha (a mensagem para a equipe já chegou)
+        if (EMAILJS.resposta) {
+          enviarEmailjs(EMAILJS.resposta, parametros)
+            .then((x) => { if (!x.ok) x.text().then((m) => console.warn('[Site] resposta automática:', m)); })
+            .catch((er) => console.warn('[Site] resposta automática:', er.message));
+        }
+        guardar('site-contato-ultimo', String(Date.now()));
+        status.textContent = 'Mensagem enviada com sucesso! Responderemos no e-mail que você informou.';
         anunciar(status.textContent);
-
         form.reset();
-
         campos.forEach((c) => c.setAttribute('aria-invalid', 'false'));
-
       } catch (erro) {
-        console.error('[MechKar] Erro ao enviar e-mail:', erro);
-
-        status.textContent = 'Não foi possível enviar sua mensagem. Tente novamente.';
+        console.warn('[Site] Erro ao enviar e-mail:', erro.message);
+        status.textContent = 'Não foi possível enviar sua mensagem agora. Tente novamente em instantes.';
         anunciar(status.textContent);
-
       } finally {
         botao.disabled = false;
         botao.textContent = 'Enviar mensagem';
@@ -199,5 +234,5 @@
   const ano = document.getElementById('ano');
   if (ano) ano.textContent = String(new Date().getFullYear());
 
-  window.MechKar = { anunciar, irPara, definirTema, tema: () => resolver(preferencia()), reduzMovimento };
+  window.HexCodex = { anunciar, irPara, definirTema, tema: () => resolver(preferencia()), reduzMovimento };
 })();

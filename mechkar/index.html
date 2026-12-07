@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MechKar Systems | Tecnologia para a mecânica automotiva</title>
-  <meta name="description" content="A MechKar cria soluções tecnológicas para a mecânica automotiva, com atenção especial aos carros Volkswagen: identificação, consulta e controle de dados mecânicos e gestão de oficinas.">
+  <title>Hex Codex | Tecnologia sob medida, bloco a bloco</title>
+  <meta name="description" content="A Hex Codex cria soluções tecnológicas sob medida: sistemas, sites e ferramentas digitais pensados para o problema de cada cliente. Conheça também o MechKar, nosso sistema para a mecânica automotiva.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f6fa">
-  <meta property="og:title" content="MechKar Systems">
-  <meta property="og:description" content="Inovação e tecnologia para a mecânica automotiva.">
+  <meta name="theme-color" content="#FBF6F0">
+  <meta property="og:title" content="Hex Codex">
+  <meta property="og:description" content="Tecnologia sob medida, bloco a bloco.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/img/hexcodex.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
 
   <!-- Aplica o tema e as preferências de acessibilidade antes de desenhar a página (evita piscar) -->
   <script>
@@ -18,10 +20,10 @@
       var d = document.documentElement;
       d.classList.add('js');
       try {
-        var tema = localStorage.getItem('mechkar-tema') || 'auto';
+        var tema = localStorage.getItem('hexcodex-tema') || 'auto';
         var escuro = tema === 'escuro' || (tema === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         d.setAttribute('data-theme', escuro ? 'escuro' : 'claro');
-        var a = JSON.parse(localStorage.getItem('mechkar-acess') || '{}');
+        var a = JSON.parse(localStorage.getItem('hexcodex-acess') || '{}');
         if (a.fonte) d.style.setProperty('--escala-fonte', a.fonte / 100);
         if (a.contraste) d.setAttribute('data-contraste', 'alto');
         if (a.links) d.setAttribute('data-links', 'destacados');
@@ -35,8 +37,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -44,9 +46,8 @@
   <!-- ============ CABEÇALHO ============ -->
   <header class="topo" id="topo">
     <div class="container topo-linha">
-      <a class="marca" href="#inicio" aria-label="MechKar Systems, ir para o início">
-        <img class="marca-simbolo" src="assets/img/simbolo.png" alt="" width="40" height="44">
-        <span class="marca-nome">Mechkar</span>
+      <a class="marca" href="#inicio" aria-label="Hex Codex, ir para o início">
+        <img class="marca-simbolo" src="assets/img/hexcodex.svg" alt="" width="38" height="44">
       </a>
 
       <nav class="menu" id="menu" aria-label="Navegação principal">
@@ -81,24 +82,25 @@
       <div class="hero-grade" aria-hidden="true"></div>
       <div class="container hero-linha">
         <div class="hero-texto revelar">
-          <p class="etiqueta">Mecânica automotiva + tecnologia</p>
-          <h1 id="titulo-hero">Inovação e tecnologia para a <span class="destaque">mecânica automotiva</span></h1>
-          <p class="lead">Combinamos tecnologia, novidades e expertise em carros para simplificar e otimizar a identificação, a consulta e o controle de dados mecânicos, com atenção especial aos carros da Volkswagen.</p>
+          <p class="etiqueta">Tecnologia sob medida, bloco a bloco</p>
+          <h1 id="titulo-hero">Soluções tecnológicas <span class="destaque">sob medida</span> para o seu negócio</h1>
+          <p class="lead">Criamos sistemas, sites e ferramentas digitais a partir do problema real de cada cliente, do primeiro rascunho ao sistema funcionando.</p>
           <div class="botoes">
-            <a class="btn btn-primario" href="#sobre">Conheça a MechKar</a>
+            <a class="btn btn-primario" href="#sobre">Conheça a Hex Codex</a>
             <a class="btn btn-secundario" href="#contato">Fale com a equipe</a>
           </div>
-          <ul class="chips" aria-label="Pontos de atenção da MechKar">
-            <li>Carros Volkswagen</li>
-            <li>Dados técnicos</li>
-            <li>Gestão de oficinas</li>
+          <ul class="chips" aria-label="O que a Hex Codex entrega">
+            <li>Sistemas web</li>
+            <li>Projetos sob medida</li>
+            <li>Dados e gestão</li>
           </ul>
         </div>
 
         <div class="hero-arte revelar" aria-hidden="true">
-          <svg class="engrenagem eng-a" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="16" stroke-dasharray="9.8 9.8"/><circle cx="100" cy="100" r="66" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="100" r="18" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-          <svg class="engrenagem eng-b" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="16" stroke-dasharray="9.8 9.8"/><circle cx="100" cy="100" r="66" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="100" r="18" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-          <div class="hero-medalhao"><img src="assets/img/simbolo.png" alt="" width="240" height="265"></div>
+          <svg class="hexa hexa-a" viewBox="0 0 200 200"><path d="M100 12 176 56v88l-76 44-76-44V56z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 8"/></svg>
+          <svg class="hexa hexa-b" viewBox="0 0 200 200"><path d="M100 12 176 56v88l-76 44-76-44V56z" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/></svg>
+          <svg class="hexa hexa-c" viewBox="0 0 200 200"><path d="M100 12 176 56v88l-76 44-76-44V56z" fill="none" stroke="currentColor" stroke-width="14" stroke-linejoin="round"/></svg>
+          <div class="hero-medalhao"><img src="assets/img/hexcodex.svg" alt="" width="200" height="230"></div>
         </div>
       </div>
     </section>
@@ -108,15 +110,15 @@
       <div class="container duas-colunas">
         <div class="revelar">
           <p class="etiqueta">Quem somos</p>
-          <h2 id="titulo-sobre">Sobre a MechKar</h2>
-          <p>Na MechKar, focamos em criar avanços tecnológicos para a área automotiva, com atenção especial à mecânica e aos carros da Volkswagen.</p>
-          <p>Nosso propósito é combinar tecnologia, novidades e expertise em carros para simplificar e otimizar a identificação, consulta e controle de dados mecânicos, tornando-os mais fáceis de acessar.</p>
-          <p>Criamos sistemas e instrumentos que ajudam profissionais, aficionados e qualquer pessoa que procure detalhes sobre componentes, usos, compatibilidade e dados técnicos de carros Volkswagen.</p>
+          <h2 id="titulo-sobre">Sobre a Hex Codex</h2>
+          <p>A Hex Codex é uma empresa que cria soluções tecnológicas sob medida. Em vez de encaixar o cliente num produto pronto, partimos da necessidade dele para construir a ferramenta certa.</p>
+          <p>O nome resume o nosso jeito de trabalhar: o hexágono representa estrutura, blocos e solidez; o código é como transformamos ideias em sistemas que funcionam no dia a dia.</p>
+          <p>Nosso primeiro produto é o MechKar, um sistema para a mecânica automotiva que simplifica a identificação, a consulta e o controle de dados mecânicos.</p>
         </div>
         <div class="revelar">
           <blockquote class="citacao">
-            <p>Temos convicção de que a tecnologia pode mudar a forma como as pessoas se relacionam com a mecânica de veículos. Por isso, estamos sempre buscando oferecer alternativas úteis, seguras e fáceis de usar, priorizando a exatidão dos dados e a vivência dos nossos clientes.</p>
-            <footer>MechKar — Inovação e tecnologia para a mecânica automotiva.</footer>
+            <p>Acreditamos que a boa tecnologia é a que se adapta às pessoas, e não o contrário. Por isso, buscamos entregar soluções úteis, seguras e fáceis de usar, com atenção à exatidão dos dados e à experiência de quem usa.</p>
+            <footer>Hex Codex — Tecnologia sob medida, bloco a bloco.</footer>
           </blockquote>
         </div>
       </div>
@@ -127,32 +129,44 @@
       <div class="container">
         <header class="cabeca-secao revelar">
           <p class="etiqueta">O que fazemos</p>
-          <h2 id="titulo-solucoes">Sistemas e instrumentos para quem vive de mecânica</h2>
-          <p>Soluções pensadas para profissionais, aficionados e qualquer pessoa que precise de informação confiável sobre carros Volkswagen.</p>
+          <h2 id="titulo-solucoes">Uma solução para cada desafio</h2>
+          <p>Cada projeto começa pela necessidade do cliente e vira uma solução feita para ela.</p>
         </header>
 
         <ul class="cartoes">
           <li class="cartao revelar">
-            <span class="cartao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-            <h3>Identificação</h3>
-            <p>Simplificamos e otimizamos a identificação de componentes de carros Volkswagen.</p>
+            <span class="cartao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Sistemas sob medida</h3>
+            <p>Sistemas web desenhados para o fluxo de trabalho de cada empresa.</p>
           </li>
           <li class="cartao revelar">
-            <span class="cartao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <h3>Consulta</h3>
-            <p>Acesso mais fácil a detalhes sobre usos, compatibilidade e dados técnicos.</p>
+            <span class="cartao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 9h19" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="6.5" r=".9" fill="currentColor"/><circle cx="9" cy="6.5" r=".9" fill="currentColor"/></svg></span>
+            <h3>Sites e catálogos</h3>
+            <p>Páginas e catálogos digitais acessíveis, rápidos e fáceis de manter.</p>
           </li>
           <li class="cartao revelar">
             <span class="cartao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
-            <h3>Controle de dados mecânicos</h3>
-            <p>Controle de dados mecânicos com foco na exatidão das informações e na redução de erros operacionais.</p>
+            <h3>Dados e gestão</h3>
+            <p>Organização e controle de dados com foco na exatidão e na redução de erros operacionais.</p>
           </li>
           <li class="cartao revelar">
             <span class="cartao-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L11 20a2.2 2.2 0 0 1-3.1-3.1l8.7-8.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.7 6.3a4 4 0 0 1 5.5-.7l-2.6 2.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-            <h3>Gestão de oficinas</h3>
-            <p>Soluções que modernizam a gestão de oficinas mecânicas e melhoram a produtividade e o atendimento ao cliente.</p>
+            <h3>Suporte e evolução</h3>
+            <p>Acompanhamos a solução depois da entrega, com ajustes e melhorias contínuas.</p>
           </li>
         </ul>
+
+        <article class="produto revelar" aria-labelledby="t-produto">
+          <div class="produto-logo"><img src="assets/img/mechkar-logo.png" alt="Logo do MechKar" width="120" height="120" loading="lazy"></div>
+          <div>
+            <p class="etiqueta">Produto Hex Codex</p>
+            <h3 id="t-produto">MechKar</h3>
+            <p>Sistema para a mecânica automotiva, com atenção especial aos carros Volkswagen: identificação de peças, consulta de compatibilidade e dados técnicos, e apoio à gestão de oficinas.</p>
+            <div class="botoes">
+              <a class="btn btn-primario" href="https://mechkar-sys.web.app" target="_blank" rel="noopener">Acessar o MechKar <span class="somente-leitor">(abre em nova aba)</span></a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -167,22 +181,21 @@
         <div class="mvv">
           <article class="mvv-bloco revelar" aria-labelledby="t-missao">
             <h3 id="t-missao"><span class="mvv-num" aria-hidden="true">01</span> Missão</h3>
-            <p>A missão da MechKar Systems é desenvolver soluções tecnológicas inovadoras e acessíveis para modernizar a gestão de oficinas mecânicas, contribuindo para o aumento da produtividade, a redução de erros operacionais e a melhoria do atendimento ao cliente.</p>
+            <p>Facilitar o acesso a soluções tecnológicas por meio de sistemas acessíveis, personalizados e eficientes, contribuindo para a organização e o crescimento de pequenos, médios e grandes estabelecimentos.</p>
           </article>
           <article class="mvv-bloco revelar" id="visao" aria-labelledby="t-visao">
             <h3 id="t-visao"><span class="mvv-num" aria-hidden="true">02</span> Visão</h3>
-            <p>Ser reconhecida como referência em desenvolvimento de soluções digitais para o setor automotivo no Brasil até 2030, expandindo o alcance do sistema "MechKar" para oficinas mecânicas em todo o território nacional.</p>
+            <p>Ser reconhecida como referência em soluções digitais para estabelecimentos de diferentes portes, destacando-se pela qualidade, inovação, acessibilidade e proximidade com o cliente.</p>
           </article>
           <article class="mvv-bloco revelar" id="valores" aria-labelledby="t-valores">
             <h3 id="t-valores"><span class="mvv-num" aria-hidden="true">03</span> Valores</h3>
-            <p>A MechKar Systems pauta suas ações nos seguintes valores:</p>
+            <p>A Hex Codex pauta suas ações nos seguintes valores:</p>
             <ul class="lista-valores">
               <li>Inovação contínua</li>
               <li>Compromisso com a qualidade</li>
               <li>Foco no cliente</li>
               <li>Transparência nas relações</li>
               <li>Responsabilidade social</li>
-              <li>Alinhamento com os Objetivos de Desenvolvimento Sustentável da ONU</li>
             </ul>
           </article>
         </div>
@@ -203,7 +216,7 @@
         <header class="cabeca-secao revelar">
           <p class="etiqueta">Quem faz acontecer</p>
           <h2 id="titulo-equipe">Organograma</h2>
-          <p>Conheça a equipe responsável pelo desenvolvimento do sistema MechKar.</p>
+          <p>Conheça a equipe da Hex Codex.</p>
         </header>
 
         <div class="organograma revelar">
@@ -256,12 +269,12 @@
       <div class="container duas-colunas contato-grade">
         <div class="revelar">
           <p class="etiqueta">Vamos conversar</p>
-          <h2 id="titulo-contato">Fale com a MechKar</h2>
-          <p>Tem uma oficina, quer conhecer o sistema ou ficou com alguma dúvida? Deixe sua mensagem para a equipe da MechKar.</p>
+          <h2 id="titulo-contato">Fale com a Hex Codex</h2>
+          <p>Tem uma ideia, precisa de um sistema ou quer conhecer o MechKar? Deixe sua mensagem para a nossa equipe.</p>
           <ul class="contato-infos">
             <li>
               <span class="cartao-icone pequeno" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
-              <span>Nossa meta é levar o sistema MechKar a oficinas mecânicas de todo o Brasil.</span>
+              <span>Atendemos clientes de todo o Brasil.</span>
             </li>
             <li>
               <span class="cartao-icone pequeno" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
@@ -286,9 +299,9 @@
             <label for="assunto">Assunto</label>
             <select id="assunto" name="assunto" required aria-describedby="erro-assunto">
               <option value="">Escolha uma opção</option>
-              <option>Quero conhecer o sistema MechKar</option>
-              <option>Tenho uma oficina mecânica</option>
-              <option>Dúvida sobre dados técnicos</option>
+              <option>Quero um projeto sob medida</option>
+              <option>Quero conhecer o MechKar</option>
+              <option>Suporte</option>
               <option>Parcerias</option>
               <option>Outro assunto</option>
             </select>
@@ -308,14 +321,39 @@
 
   <!-- ============ RODAPÉ ============ -->
   <footer class="rodape">
-    <div class="container rodape-linha">
-      <div class="marca marca-rodape">
-        <img class="marca-simbolo" src="assets/img/simbolo.png" alt="" width="32" height="35">
-        <span class="marca-nome">Mechkar</span>
+    <div class="container">
+      <div class="rodape-linha">
+        <div class="rodape-marca">
+          <img class="rodape-simbolo" src="assets/img/hexcodex.svg" alt="Hex Codex" width="72" height="83" loading="lazy">
+          <div>
+            <p class="rodape-marca-texto">Hex Codex</p>
+            <p class="rodape-lema">Tecnologia sob medida, bloco a bloco.</p>
+          </div>
+        </div>
+        <nav class="rodape-col" aria-labelledby="rod-nav">
+          <h2 id="rod-nav">Navegação</h2>
+          <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#solucoes">Soluções</a></li>
+            <li><a href="#missao">Missão e valores</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+          </ul>
+        </nav>
+        <div class="rodape-col">
+          <h2 id="rod-prod">Produtos</h2>
+          <ul aria-labelledby="rod-prod">
+            <li><a href="https://mechkar-sys.web.app" target="_blank" rel="noopener">MechKar <span class="somente-leitor">(abre em nova aba)</span></a></li>
+          </ul>
+          <h2 id="rod-contato">Contato</h2>
+          <ul aria-labelledby="rod-contato">
+            <li><a href="#contato">Envie uma mensagem</a></li>
+          </ul>
+        </div>
       </div>
-      <p>MechKar — Inovação e tecnologia para a mecânica automotiva.</p>
-      <p class="rodape-nota">© <span id="ano">2026</span> MechKar Systems. Todos os direitos reservados.</p>
-      <a class="rodape-topo" href="#inicio">Voltar ao topo</a>
+      <div class="rodape-base">
+        <p class="rodape-nota">© <span id="ano">2026</span> Hex Codex. Todos os direitos reservados.</p>
+        <a class="rodape-topo" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+      </div>
     </div>
   </footer>
 
@@ -392,8 +430,7 @@
     </div>
   </div>
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="js/main.js" defer></script>
-  <script src="js/acessibilidade.js" defer></script>
+  <script src="js/main.js?v=2" defer></script>
+  <script src="js/acessibilidade.js?v=2" defer></script>
 </body>
 </html>

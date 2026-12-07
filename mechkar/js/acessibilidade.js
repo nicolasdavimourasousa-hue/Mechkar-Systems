@@ -1,4 +1,4 @@
-/* MechKar Systems — painel de acessibilidade.
+/* Hex Codex — painel de acessibilidade.
    Usa APIs do navegador: Web Speech (SpeechSynthesis para ler em voz alta e SpeechRecognition para comandos de voz),
    matchMedia (preferências do sistema), localStorage (lembrar escolhas) e ARIA (switches, diálogo, avisos).
    O VLibras (tradutor de Libras do governo) é carregado direto no index.html. */
@@ -6,8 +6,8 @@
   'use strict';
 
   const html = document.documentElement;
-  const M = window.MechKar || { anunciar() {}, irPara() {}, definirTema() {}, tema: () => 'claro' };
-  const CHAVE = 'mechkar-acess';
+  const M = window.HexCodex || { anunciar() {}, irPara() {}, definirTema() {}, tema: () => 'claro' };
+  const CHAVE = 'hexcodex-acess';
   const $ = (id) => document.getElementById(id);
 
   const PADRAO = { fonte: 100, contraste: false, links: false, movimento: false, dislexia: false, espaco: false, cursor: false, velocidade: 1 };
@@ -144,7 +144,7 @@
     sintese.getVoices(); // algumas vozes só carregam depois
     $('ler-pagina').addEventListener('click', () => {
       const alvo = $('conteudo');
-      falar(`MechKar Systems. ${alvo.innerText}`);
+      falar(`Hex Codex. ${alvo.innerText}`);
       M.anunciar('Lendo a página em voz alta.');
     });
     $('ler-selecao').addEventListener('click', () => {

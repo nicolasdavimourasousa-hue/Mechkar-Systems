@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 432" role="img" aria-label="Hex Codex">
+  <path d="M187.5 0 375 108 187.5 216 0 108z" fill="#FAB36B"/>
+  <path d="M0 108 187.5 216v216L0 324z" fill="#F0731F"/>
+  <path d="M375 108 187.5 216v216L375 324z" fill="#B84E0C"/>
+  <path d="M249 255l-28 48 26 20M291 218l-22 105M312 218l27 15-25 54" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
